@@ -8,3 +8,4 @@ This is PUBLICLY FREELANCING website.
 - JavaScript
 
 ## Live Website
+https://smar143.github.io/WEBSITE-BUY/
