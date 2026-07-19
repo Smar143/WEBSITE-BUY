@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SONU .DEV | Premium E-Commerce & Full Stack Developer</title>
+    <!-- FontAwesome Icons for Social Media and UI Elements -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0b0f19, #111827);
+            color: #ffffff;
+            padding: 40px 20px;
+        }
+
+        .main-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 70px;
+        }
+
+        /* Top Hero Card Section */
+        .portfolio-card {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 45px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        /* Left Branding Section */
+        .branding-side {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin-bottom: 25px;
+        }
+
+        .avatar-container::before {
+            content: '';
+            position: absolute;
+            top: -5px; left: -5px; right: -5px; bottom: -5px;
+            background: linear-gradient(45deg, #06b6d4, #3b82f6, #a855f7);
+            border-radius: 50%;
+            z-index: -1;
+            animation: spin 6s linear infinite;
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #0b0f19;
+            background-color: #111827;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .name-title h1 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(to right, #06b6d4, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .name-title p {
+            font-size: 16px;
+            color: #9ca3af;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        /* Services badges */
+        .services {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 35px;
+        }
+
+        .service-tag {
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            color: #22d3ee;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Social Handles & Contact */
+        .contact-channels {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .channel-btn {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 12px 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: #ffffff;
+        }
+
+        .channel-btn i {
+            font-size: 20px;
+            margin-right: 15px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .whatsapp { background: #25d366; }
+        .whatsapp:hover { background: #20ba5a; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3); }
+
+        .instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .instagram:hover { box-shadow: 0 4px 15px rgba(220, 39, 67, 0.4); transform: translateY(-1px); }
+
+        .facebook { background: #1877f2; }
+        .facebook:hover { background: #166fe5; box-shadow: 0 4px 15px rgba(24, 119, 242, 0.3); }
+
+        .phone-call { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .phone-call:hover { background: rgba(255, 255, 255, 0.15); }
+
+        /* Right Form Section */
+        .form-side {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 30px;
+        }
+
+        .form-side h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #f3f4f6;
+        }
+
+        .form-side p {
+            font-size: 14px;
+            color: #9ca3af;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 16px;
+            color: #6b7280;
+            font-size: 16px;
+        }
+
+        .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            outline: none;
+            color: #ffffff;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .input-group textarea {
+            padding-top: 14px;
+            height: 120px;
+            resize: none;
+        }
+
+        .input-group input:focus, .input-group textarea:focus {
+            border-color: #3b82f6;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.2);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to right, #06b6d4, #3b82f6);
+            border: none;
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Reusable Section Typography */
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            color: #f3f4f6;
+            margin-bottom: 5px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #9ca3af;
+            font-size: 14px;
+            margin-bottom: 35px;
+        }
+
+        /* 1. WHY CHOOSE ME SECTION */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-box:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: #3b82f6;
+        }
+
+        .feature-box i {
+            font-size: 35px;
+            color: #06b6d4;
+            margin-bottom: 15px;
+        }
+
+        .feature-box h4 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #f3f4f6;
+        }
+
+        .feature-box p {
+            font-size: 13px;
+            color: #9ca3af;
+            line-height: 1.5;
+        }
+
+        /* 2. PORTFOLIO SHOWCASE SECTION */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .portfolio-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            border-color: #3b82f6;
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 180px;
+            background: #1f2937;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b5563;
+            font-size: 14px;
+            object-fit: cover;
+        }
+
+        .portfolio-info {
+            padding: 20px;
+        }
+
+        .portfolio-info h4 {
+            font-size: 18px;
+            color: #f3f4f6;
+            margin-bottom: 8px;
+        }
+
+        .portfolio-info p {
+            font-size: 13px;
+            color: #9ca3af;
+            margin-bottom: 15px;
+        }
+
+        .demo-link {
+            display: inline-block;
+            color: #22d3ee;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .demo-link:hover { text-decoration: underline; }
+
+        /* 3. PRICING PACKAGES SECTION */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            border-color: #06b6d4;
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.1);
+        }
+
+        .pricing-card.popular {
+            border-color: #3b82f6;
+            background: linear-gradient(180deg, rgba(59, 130, 246, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+            position: relative;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #3b82f6;
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .pricing-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #f3f4f6;
+        }
+
+        .pricing-card .price {
+            font-size: 26px;
+            font-weight: 700;
+            color: #06b6d4;
+            margin-bottom: 20px;
+        }
+
+        .features-list {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .features-list li {
+            font-size: 14px;
+            color: #9ca3af;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .features-list li i { color: #10b981; }
+
+        .buy-now-btn {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            margin-top: auto;
+        }
+
+        /* 3.5 PAYMENT OPTIONS STRIP */
+        .payment-methods {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: -30px;
+        }
+        .payment-methods p {
+            font-size: 13px;
+            color: #9ca3af;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .payment-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            font-size: 24px;
+            color: #d1d5db;
+        }
+        .payment-icons span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .payment-icons i {
+            font-size: 22px;
+            color: #3b82f6;
+        }
+
+        /* 4. CLIENT REVIEWS SECTION */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .review-card {
+            background: rgba(255, 255, 255, 0.02);
+            border-left: 4px solid #06b6d4;
+            padding: 25px;
+            border-radius: 0 16px 16px 0;
+        }
+
+        .stars { color: #fbbf24; margin-bottom: 10px; font-size: 14px;}
+        .review-text { font-size: 14px; color: #d1d5db; font-style: italic; margin-bottom: 15px; line-height: 1.5;}
+        .client-name { font-size: 13px; font-weight: bold; color: #9ca3af;}
+
+        /* 5. INTERACTIVE FAQ SECTION */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .faq-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .faq-item:hover {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .faq-question {
+            font-size: 16px;
+            font-weight: 600;
+            color: #f3f4f6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .faq-question i {
+            transition: transform 0.3s ease;
+            color: #06b6d4;
+        }
+
+        .faq-answer {
+            font-size: 14px;
+            color: #9ca3af;
+            line-height: 1.5;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, margin-top 0.3s ease;
+        }
+
+        /* Active classes injected via JavaScript */
+        .faq-item.active .faq-answer {
+            margin-top: 12px;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(45deg);
+            color: #ef4444; 
+        }
+
+        /* FLOATING QUICK-WHATSAPP ICON */
+        .floating-wa {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .floating-wa:hover { transform: scale(1.1); }
+
+        /* Responsive Breakpoint */
+        @media (max-width: 768px) {
+            .portfolio-card {
+                grid-template-columns: 1fr;
+                padding: 30px 20px;
+                gap: 35px;
+            }
+            .floating-wa { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Chat Mechanism -->
+    <a href="https://wa.me/qr/DDZLBQLZ6Y4YE1" class="floating-wa" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <div class="main-wrapper">
+        
+        <!-- Hero Portfolio & Form Section -->
+        <div class="portfolio-card">
+            
+            <!-- Left Section: Profile Info -->
+            <div class="branding-side">
+                <div class="avatar-container">
+                    <img src="samar143.jpg" alt="SONU .DEV" class="avatar">
+                </div>
+                
+                <div class="name-title">
+                    <h1>SONU .DEV</h1>
+                    <p>Full Stack Developer</p>
+                </div>
+
+                <div class="services">
+                    <span class="service-tag"><i class="fa-solid fa-cart-shopping"></i> E-Commerce Specialist</span>
+                    <span class="service-tag">Full-Stack Apps</span>
+                    <span class="service-tag">Payment Gateway Integration</span>
+                </div>
+
+                <div class="contact-channels">
+                    <a href="https://wa.me/qr/DDZLBQLZ6Y4YE1" target="_blank" class="channel-btn whatsapp">
+                        <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+                    </a>
+                    <a href="https://www.instagram.com/sanatanii_sonu_?igsh=MTU1M2ZuYnJ0enQ2MA==" target="_blank" class="channel-btn instagram">
+                        <i class="fa-brands fa-instagram"></i> Follow on Instagram
+                    </a>
+                    <a href="https://www.facebook.com/share/1EnCFUhKMZ/" target="_blank" class="channel-btn facebook">
+                        <i class="fa-brands fa-facebook-f"></i> Connect on Facebook
+                    </a>
+                    <a href="tel:+919580678534" class="channel-btn phone-call">
+                        <i class="fa-solid fa-phone"></i> +91 9580678534
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Section: Lead Capture Form -->
+            <div class="form-side">
+                <h2>Grow Your Online Business</h2>
+                <p>Ready to launch your premium E-commerce Store? Drop your details below, I will contact you instantly.</p>
+                
+                <form action="https://formspree.io/f/maqroldp" method="POST">
+                    <div class="input-group">
+                        <input type="text" name="name" placeholder="Your Name" required>
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="email" name="email" placeholder="Your Email Address" required>
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="tel" name="phone" placeholder="Your Phone / WhatsApp No." required>
+                        <i class="fa-solid fa-mobile-button"></i>
+                    </div>
+
+                    <div class="input-group">
+                        <textarea name="message" placeholder="What kind of products are you selling? Describe your requirement..." required></textarea>
+                        <i class="fa-solid fa-message"></i>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Get Free Consultation</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Why Choose Me Section -->
+        <div>
+            <h2 class="section-title">Why Work With Me?</h2>
+            <p class="section-subtitle">Get world-class quality with professional support</p>
+            <div class="features-grid">
+                <div class="feature-box">
+                    <i class="fa-solid fa-bolt"></i>
+                    <h4>Lightning Fast Speed</h4>
+                    <p>Optimized coding ensures your website loads under 2 seconds to boost sales.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h4>Secure Checkout</h4>
+                    <p>100% safe checkout with standard online payment gateways integrated.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fa-solid fa-headset"></i>
+                    <h4>15-Days Free Support</h4>
+                    <p>Get complete backend maintenance & support completely free post-delivery.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Portfolio Showcase Section -->
+        <div>
+            <h2 class="section-title">Recent E-Commerce Work</h2>
+            <p class="section-subtitle">Real web applications delivered to clients</p>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <!-- Replace with your project screenshot -->
+                    <div class="portfolio-img">[ Fashion E-Com Store Screenshot ]</div>
+                    <div class="portfolio-info">
+                        <h4>Premium Clothing Store</h4>
+                        <p>Fully functional clothing brand website with dynamic item variant selectors.</p>
+                        <a href="#" class="demo-link">Live Project Demo →</a>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <!-- Replace with your project screenshot -->
+                    <div class="portfolio-img">[ Gadget Hub App Screenshot ]</div>
+                    <div class="portfolio-info">
+                        <h4>Electronics Marketplace</h4>
+                        <p>Multi-page tech marketplace with operational coupon codes and tax calculation panels.</p>
+                        <a href="#" class="demo-link">Live Project Demo →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- E-Commerce Packages Section -->
+        <div>
+            <h2 class="section-title">E-Commerce Development Packages</h2>
+            <p class="section-subtitle">Choose a plan that fits your business scale</p>
+            <div class="pricing-grid">
+                
+                <!-- Package 1 -->
+                <div class="pricing-card">
+                    <div>
+                        <h3>Basic Store</h3>
+                        <div class="price">₹2,999</div>
+                        <ul class="features-list">
+                            <li><i class="fa-solid fa-circle-check"></i> Single Page / Landing Store</li>
+                            <li><i class="fa-solid fa-circle-check"></i> WhatsApp Ordering System</li>
+                            <li><i class="fa-solid fa-circle-check"></i> 100% Mobile Responsive</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Fast Loading Speed</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/qr/DDZLBQLZ6Y4YE1?text=Hi%20Sonu,%20I%20want%20to%20buy%20the%20Basic%20Store%20Plan%20(₹2,999)." target="_blank" class="submit-btn buy-now-btn">Buy Now</a>
+                </div>
+
+                <!-- Package 2 -->
+                <div class="pricing-card popular">
+                    <div class="popular-badge">Most Popular</div>
+                    <div>
+                        <h3>Advanced E-Com</h3>
+                        <div class="price">₹6,999</div>
+                        <ul class="features-list">
+                            <li><i class="fa-solid fa-circle-check"></i> Multi-Page Professional Store</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Payment Gateway Integration</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Admin Dashboard (Manage Products)</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Cart & Checkout System</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/qr/DDZLBQLZ6Y4YE1?text=Hi%20Sonu,%20I%20want%20to%20buy%20the%20Advanced%20E-Com%20Plan%20(₹6,999)." target="_blank" class="submit-btn buy-now-btn">Buy Now</a>
+                </div>
+
+                <!-- Package 3 -->
+                <div class="pricing-card">
+                    <div>
+                        <h3>Custom Web App</h3>
+                        <div class="price">₹19,999</div>
+                        <ul class="features-list">
+                            <li><i class="fa-solid fa-circle-check"></i> Full Stack MERN/NextJS App</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Advanced Inventory System</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Custom Analytics & Invoice</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Premium UI/UX Animation</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/qr/DDZLBQLZ6Y4YE1?text=Hi%20Sonu,%20I%20want%20to%20buy%20the%20Custom%20Web%20App%20Plan%20(₹19,999)." target="_blank" class="submit-btn buy-now-btn">Buy Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Integrated Payment Methods Indicator Banner -->
+        <div class="payment-methods">
+            <p>We Accept All Secure Payment Methods</p>
+            <div class="payment-icons">
+                <span><i class="fa-solid fa-qrcode"></i> UPI (GPay/PhonePe/Paytm)</span>
+                <span><i class="fa-solid fa-credit-card"></i> Credit / Debit Cards</span>
+                <span><i class="fa-solid fa-building-columns"></i> Net Banking</span>
+                <span><i class="fa-solid fa-wallet"></i> Secured Wallets</span>
+            </div>
+        </div>
+
+        <!-- Client Reviews Section -->
+        <div>
+            <h2 class="section-title">What Clients Say</h2>
+            <p class="section-subtitle">Don't take my word for it, hear from my clients</p>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Sonu completed my online grocery store setup in less than 4 days. Highly professional and clean work!"</p>
+                    <p class="client-name">- Rajesh K., Store Owner</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"The dashboard panel makes product upload super easy. Highly recommend his MERN stack development services."</p>
+                    <p class="client-name">- Priya Sharma, Boutique Founder</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle">Got questions? Find instant answers right here</p>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">Website banne me kitna time lagega? <i class="fa-solid fa-plus"></i></div>
+                    <div class="faq-answer">Basic Store 3 din me aur Advanced Multi-Page Store lagbhag 5-7 din me complete hokar live ho jata hai.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Kya mai baad me products khud se badal sakta hu? <i class="fa-solid fa-plus"></i></div>
+                    <div class="faq-answer">Haan, Advanced aur Custom App me aapko ek secure Admin Panel milega jahan se aap naye products daal sakte hain aur prices badal sakte hain.</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript code for interactive functional accordion drops -->
+    <script>
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const answer = item.querySelector('.faq-answer');
+                
+                if (item.classList.contains('active')) {
+                    item.classList.remove('active');
+                    answer.style.maxHeight = null;
+                } else {
+                    document.querySelectorAll('.faq-item').forEach(otherItem => {
+                        otherItem.classList.remove('active');
+                        otherItem.querySelector('.faq-answer').style.maxHeight = null;
+                    });
+                    
+                    item.classList.add('active');
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                }
+            });
+        });
+    </script>
+</body>
+</html>
